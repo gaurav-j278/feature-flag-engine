@@ -1,4 +1,4 @@
 {
-    "dark_mode": false,
-    "welcome_message": "Welcome Back"
+    "dark_mode": true,
+    "welcome_message": "Updated through API"
 }
