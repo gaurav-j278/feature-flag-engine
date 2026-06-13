@@ -1,4 +1,6 @@
 {
-    "dark_mode": true,
+    "dark_mode": false,
+    "new_checkout": true,
+    "ai_recommendations": true,
     "welcome_message": "Updated through API"
 }
