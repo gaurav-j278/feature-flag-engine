@@ -13,32 +13,60 @@ while True:
 
     config = get_config()
 
+    flags = []
+
     print("=" * 40)
     print(" FEATURE FLAG MANAGER ")
     print("=" * 40)
     print()
 
-    print(f"1. dark_mode           [{'ON' if config['dark_mode'] else 'OFF'}]")
-    print(f"2. new_checkout        [{'ON' if config['new_checkout'] else 'OFF'}]")
-    print(f"3. ai_recommendations  [{'ON' if config['ai_recommendations'] else 'OFF'}]")
+    idx = 1
 
+    for key, value in config.items():
+        if isinstance(value, bool):
+            flags.append(key)
+
+            status = "ON" if value else "OFF"
+
+            print(f"{idx}. {key:<20} [{status}]")
+
+            idx += 1
+    print()
+    print("-"*40)
     print()
     print("Q. Quit")
+    print("A. add flag")
+    print("D. delete flag")
     print()
-
+    print("="*40)
     choice = input("Select option: ").strip().lower()
 
     if choice == "q":
         break
+    if choice == "a":
+        name = input("Enter name: ").strip().lower()
 
-    flag_map = {
-        "1": "dark_mode",
-        "2": "new_checkout",
-        "3": "ai_recommendations"
-    }
-
-    if choice in flag_map:
-        requests.post(
-            f"{API_URL}/toggle",
-            json={"flag": flag_map[choice]}
+        response = requests.post(
+            f"{API_URL}/add_flag",
+            json={"flag": name}
         )
+
+        print(response.json())
+        input("Press Enter to continue...")
+    if choice == "d":
+        name = input("Enter name: ").strip().lower()
+
+        response = requests.post(
+            f"{API_URL}/delete_flag",
+            json={"flag": name}
+        )
+        print(response.json())
+        input("Press Enter to continue...")
+    if choice.isdigit():
+        choice = int(choice)
+
+        if 1 <= choice <= len(flags):
+            requests.post(
+                f"{API_URL}/toggle",
+                json={"flag": flags[choice - 1]}
+            )

@@ -2,5 +2,7 @@
     "dark_mode": false,
     "new_checkout": false,
     "ai_recommendations": false,
-    "welcome_message": "Updated through API"
+    "welcome_message": "Updated through API",
+    "smart_notifications": false,
+    "mic_check": false
 }
