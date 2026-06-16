@@ -1,8 +1,9 @@
 {
-    "dark_mode": false,
-    "new_checkout": false,
+    "dark_mode": true,
+    "new_checkout": true,
     "ai_recommendations": false,
     "welcome_message": "Updated through API",
-    "smart_notifications": false,
-    "mic_check": false
+    "smart_notifications": true,
+    "mic_check": false,
+    "randomise": true
 }
