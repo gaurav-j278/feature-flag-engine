@@ -1,5 +1,8 @@
 import requests
 import os
+from colorama import Fore, Style, init
+
+init()
 
 API_URL = "http://127.0.0.1:5000"
 
@@ -15,9 +18,9 @@ while True:
 
     flags = []
 
-    print("=" * 40)
-    print(" FEATURE FLAG MANAGER ")
-    print("=" * 40)
+    print("=" * 50)
+    print("🚀 FEATURE FLAG & CONFIG MANAGER")
+    print("=" * 50)
     print()
 
     idx = 1
@@ -26,24 +29,39 @@ while True:
         if isinstance(value, bool):
             flags.append(key)
 
-            status = "ON" if value else "OFF"
+            if value:
+                status = Fore.GREEN + "ON" + Style.RESET_ALL
+            else:
+                status = Fore.RED + "OFF" + Style.RESET_ALL
 
-            print(f"{idx}. {key:<20} [{status}]")
+            print(f"[{idx}] {key:<25} {status}")
 
             idx += 1
+
     print()
-    print("-"*40)
+    print("CONFIG VARIABLES")
+    print("-" * 50)
+
+    for key, value in config.items():
+        if not isinstance(value, bool):
+            print(f"{key:<25} {value}")
+
     print()
-    print("Q. Quit")
-    print("A. add flag")
-    print("D. delete flag")
+    print("-" * 50)
+    print("A - Add Flag")
+    print("D - Delete Flag")
+    print("E - Edit Config Variable")
+    print("C - Add New Config Variable")
+    print("Q - Quit")
+    print("-" * 50)
     print()
-    print("="*40)
     choice = input("Select option: ").strip().lower()
 
     if choice == "q":
         break
-    if choice == "a":
+
+
+    elif choice == "a":
         name = input("Enter name: ").strip().lower()
 
         response = requests.post(
@@ -53,16 +71,72 @@ while True:
 
         print(response.json())
         input("Press Enter to continue...")
-    if choice == "d":
+
+
+    elif choice == "d":
         name = input("Enter name: ").strip().lower()
+        if name not in flags:
+            print("Flag not found.")
+            input("Press Enter to continue...")
+            continue
+        confirm = input(
+            f"Delete '{name}'? (y/n): "
+        ).lower()
+        if confirm=="y":
+            response = requests.post(
+                f"{API_URL}/delete_flag",
+                json={"flag": name}
+            )
+            print(response.json())
+            input("Press Enter to continue...")
+        else:
+            print("Deletion cancelled.")
+            input("Press Enter to continue...")
+
+    
+    elif choice=="e":
+        name= input("Enter name: ").strip().lower()
+        if name not in config:
+            print("Variable not found.")
+            input("Press Enter to continue...")
+            continue
+        if isinstance(config[name], bool):
+            print("Use toggle for feature flags.")
+            input("Press Enter to continue...")
+            continue
+        new_value = input("Enter new value: ")
+
+        config[name] = new_value
 
         response = requests.post(
-            f"{API_URL}/delete_flag",
-            json={"flag": name}
+            f"{API_URL}/update",
+            json=config
         )
+
         print(response.json())
         input("Press Enter to continue...")
-    if choice.isdigit():
+
+    elif choice=="c":
+        name= input("Enter name: ").strip().lower()
+        if name in config:
+            if isinstance(config[name], bool):
+                print("Variable name taken as feature flag. Choose different name")
+                input("Press Enter to continue...")
+            else:
+                print("Variable name already used")
+                input("Press Enter to continue...")
+            continue
+        value = input("Enter Value: ")
+        config[name]= value
+        response = requests.post(
+            f"{API_URL}/update",
+            json=config
+        )
+
+        print(response.json())
+        input("Press Enter to continue...")
+
+    elif choice.isdigit():
         choice = int(choice)
 
         if 1 <= choice <= len(flags):

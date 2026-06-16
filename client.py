@@ -30,16 +30,11 @@ while True:
             )
 
     print()
+    print("CONFIG VARIABLES")
+    print("-" * 40)
 
-    print(
-        "Welcome Message:"
-    )
-
-    print(
-        config.get(
-            "welcome_message",
-            ""
-        )
-    )
+    for key, value in config.items():
+        if not isinstance(value, bool):
+            print(f"{key:<25} {value}")
 
     time.sleep(2)

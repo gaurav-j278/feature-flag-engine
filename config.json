@@ -1,9 +1,11 @@
 {
-    "dark_mode": true,
-    "new_checkout": true,
     "ai_recommendations": false,
-    "welcome_message": "Updated through API",
-    "smart_notifications": true,
+    "app_name": "feature-flag-engine",
+    "dark_mode": true,
     "mic_check": false,
-    "randomise": true
+    "new_checkout": true,
+    "randomise": false,
+    "smart_notifications": false,
+    "welcome_message": "Irasshaimase",
+    "support_email": "help@company.com"
 }
