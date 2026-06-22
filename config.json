@@ -7,5 +7,8 @@
     "randomise": false,
     "smart_notifications": false,
     "welcome_message": "Irasshaimase",
-    "support_email": "help@company.com"
+    "support_email": "help@company.com",
+    "rollouts" :{
+        "new_checkout": 10
+    }
 }
