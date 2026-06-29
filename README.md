@@ -22,8 +22,6 @@
 - [User Group Targeting](#-user-group-targeting)
 - [Screenshots](#-screenshots)
 - [Future Improvements](#-future-improvements)
-- [Suggested Improvements](#-suggested-improvements)
-- [Project Rating](#-project-rating)
 
 ---
 
