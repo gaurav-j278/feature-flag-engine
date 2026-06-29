@@ -31,20 +31,33 @@ while True:
 
     disabled_flags = total_flags - enabled_flags
 
-    print("=" * 50)
-    print("🚀 FEATURE FLAG & CONFIG MANAGER")
-    print("=" * 50)
+    print("=" * 60)
+    print("🚀 FEATURE FLAG & REMOTE CONFIGURATION MANAGER")
+    print("=" * 60)
     print()
 
-    print(f"Flags            : {total_flags}")
-    print(f"Enabled Flags    : {enabled_flags}")
-    print(f"Disabled Flags   : {disabled_flags}")
-    print(f"Config Variables : {config_vars}")
+    print("Admin User : admin")
+    print("Server     : ONLINE 🟢")
+    print()
+
+    print("📊 DASHBOARD SUMMARY")
+    print("-" * 60)
+
+    print(f"Total Feature Flags   : {total_flags}")
+    print(f"Enabled Flags         : {enabled_flags}")
+    print(f"Disabled Flags        : {disabled_flags}")
+    print(f"Config Variables      : {config_vars}")
+
+    print()
 
     print()
     print("-" * 50)
     print()
 
+    print("FEATURE FLAGS")
+    print("-" * 60)
+    print(f"{'No.':<5}{'Feature Flag':<30}{'Status'}")
+    print("-" * 60)
     idx = 1
 
     for key, value in config.items():
@@ -56,27 +69,33 @@ while True:
             else:
                 status = Fore.RED + "OFF" + Style.RESET_ALL
 
-            print(f"[{idx}] {key:<25} {status}")
+            print(f"[{idx}] {key:<30} {status}")
 
             idx += 1
 
-    print()
-    print("CONFIG VARIABLES")
-    print("-" * 50)
+    print("REMOTE CONFIGURATION")
+    print("-" * 60)
+    print(f"{'No.':<5}{'Name':<30}{'Value'}")
+    print("-" * 60)
 
     for key, value in config.items():
         if not isinstance(value, bool):
-            print(f"{key:<25} {value}")
+            print(f"{key:<30} {value}")
 
     print()
-    print("-" * 50)
-    print("A - Add Flag")
-    print("D - Delete Flag")
-    print("E - Edit Config Variable")
-    print("C - Add New Config Variable")
-    print("X - Delete Config Variable")
-    print("Q - Quit")
-    print("-" * 50)
+    print("=" * 60)
+    print("                 AVAILABLE ACTIONS")
+    print("=" * 60)
+
+    print("[A] ➜ Add Feature Flag")
+    print("[D] ➜ Delete Feature Flag")
+    print("[C] ➜ Add Config Variable")
+    print("[E] ➜ Edit Config Variable")
+    print("[X] ➜ Delete Config Variable")
+    print("[Q] ➜ Quit")
+
+    print("=" * 60)
+    print()
     print()
     choice = input("Select option: ").strip().lower()
 
@@ -92,8 +111,14 @@ while True:
             json={"flag": name}
         )
 
-        print(response.json())
-        input("Press Enter to continue...")
+        result = response.json()
+
+        if "message" in result:
+            print(f"\n✅ {result['message']}")
+        else:
+            print(f"\n❌ {result['error']}")
+
+        input("\nPress Enter to continue...")
     elif choice == "x":
         name = input("Enter variable name: ").strip().lower()
         if name not in config:
@@ -116,9 +141,14 @@ while True:
                 json=config
             )
 
-            print(response.json())
+            result = response.json()
 
-            input("Press Enter to continue...")
+            if "message" in result:
+                print(f"\n✅ {result['message']}")
+            else:
+                print(f"\n❌ {result['error']}")
+
+            input("\nPress Enter to continue...")
 
         else:
 
@@ -141,8 +171,14 @@ while True:
                 f"{API_URL}/delete_flag",
                 json={"flag": name}
             )
-            print(response.json())
-            input("Press Enter to continue...")
+            result = response.json()
+
+            if "message" in result:
+                print(f"\n✅ {result['message']}")
+            else:
+                print(f"\n❌ {result['error']}")
+
+            input("\nPress Enter to continue...")
         else:
             print("Deletion cancelled.")
             input("Press Enter to continue...")
@@ -167,8 +203,14 @@ while True:
             json=config
         )
 
-        print(response.json())
-        input("Press Enter to continue...")
+        result = response.json()
+
+        if "message" in result:
+            print(f"\n✅ {result['message']}")
+        else:
+            print(f"\n❌ {result['error']}")
+
+        input("\nPress Enter to continue...")
 
     elif choice=="c":
         name= input("Enter name: ").strip().lower()
@@ -187,8 +229,14 @@ while True:
             json=config
         )
 
-        print(response.json())
-        input("Press Enter to continue...")
+        result = response.json()
+
+        if "message" in result:
+            print(f"\n✅ {result['message']}")
+        else:
+            print(f"\n❌ {result['error']}")
+
+        input("\nPress Enter to continue...")
 
     elif choice.isdigit():
         choice = int(choice)

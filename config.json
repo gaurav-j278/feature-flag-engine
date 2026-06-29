@@ -8,7 +8,16 @@
     "smart_notifications": false,
     "welcome_message": "Irasshaimase",
     "support_email": "help@company.com",
-    "rollouts" :{
+    "rollouts": {
         "new_checkout": 10
+    },
+    "groups": {
+        "dark_mode": [
+            "beta",
+            "developer"
+        ],
+        "smart_notifications": [
+            "premium"
+        ]
     }
 }

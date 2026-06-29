@@ -4,7 +4,7 @@ import os
 
 API_URL = "http://127.0.0.1:5000"
 USER_ID = 7
-
+USER_GROUP = "beta"
 while True:
     os.system("cls")
 
@@ -13,7 +13,8 @@ while True:
     ).json()
 
     rollouts = config.get("rollouts", {})
-
+    groups = config.get("groups", {})
+    
     print("=" * 40)
     print(" CLIENT APPLICATION ")
     print("=" * 40)
@@ -32,6 +33,11 @@ while True:
                 actual_value = (
                     value and
                     (USER_ID % 100 < rollout_percent)
+                )
+            if key in groups:
+                actual_value = (
+                    actual_value and
+                    USER_GROUP in groups[key]
                 )
 
             status = (
@@ -52,7 +58,7 @@ while True:
 
         if not isinstance(value, bool):
 
-            if key == "rollouts":
+            if key in ("rollouts", "groups"):
                 continue
 
             print(
