@@ -51,7 +51,7 @@ while True:
     print()
 
     print()
-    print("-" * 50)
+    print("-" * 60)
     print()
 
     print("FEATURE FLAGS")
@@ -72,7 +72,8 @@ while True:
             print(f"[{idx}] {key:<30} {status}")
 
             idx += 1
-
+    print()
+    print("-" * 60)
     print("REMOTE CONFIGURATION")
     print("-" * 60)
     print(f"{'No.':<5}{'Name':<30}{'Value'}")
