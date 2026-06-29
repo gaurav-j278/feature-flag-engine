@@ -502,10 +502,21 @@ Both the rollout condition **and** the group condition must be satisfied for the
 | Flag `false` | DISABLED (regardless of rollout/group) |
 
 ---
-
 ## 📸 Screenshots
 
-> _Screenshots to be added. Run the project and capture output from each component._
+### Dashboard
+
+The dashboard provides a centralized interface for managing feature flags and remote configuration variables. It also displays statistics, supports CRUD operations, and allows administrators to manage rollouts and user targeting.
+
+![Dashboard](project-images/dashboard.png)
+
+---
+
+### Client Application
+
+The client automatically fetches configuration updates from the server, applies percentage rollout logic and user group targeting, and displays the active feature set without requiring a restart.
+
+![Client](project-images/client.png)
 
 **Dashboard Overview**
 ```
