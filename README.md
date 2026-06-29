@@ -6,22 +6,22 @@
 
 ## 📋 Table of Contents
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Architecture](#-architecture)
-- [Project Structure](#-project-structure)
-- [Tech Stack](#-tech-stack)
-- [Installation](#-installation)
-- [Running the System](#-running-the-system)
-- [Example Workflow](#-example-workflow)
-- [API Reference](#-api-reference)
-- [Configuration Format](#-configuration-format)
-- [Feature Flags](#-feature-flags)
-- [Remote Configuration](#-remote-configuration)
-- [Percentage Rollouts](#-percentage-rollouts)
-- [User Group Targeting](#-user-group-targeting)
-- [Screenshots](#-screenshots)
-- [Future Improvements](#-future-improvements)
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Project Structure](#project-structure)
+- [Tech Stack](#tech-stack)
+- [Installation](#installation)
+- [Running the System](#running-the-system)
+- [Example Workflow](#example-workflow)
+- [API Reference](#api-reference)
+- [Configuration Format](#configuration-format)
+- [Feature Flags](#feature-flags)
+- [Remote Configuration](#remote-configuration)
+- [Percentage Rollouts](#percentage-rollouts)
+- [User Group Targeting](#user-group-targeting)
+- [Screenshots](#screenshots)
+- [Future Improvements](#future-improvements)
 
 ---
 
@@ -515,49 +515,6 @@ The dashboard provides a centralized interface for managing feature flags and re
 The client automatically fetches configuration updates from the server, applies percentage rollout logic and user group targeting, and displays the active feature set without requiring a restart.
 
 ![Client](project-images/client.png)
-
-**Dashboard Overview**
-```
-============================================================
-🚀 FEATURE FLAG & REMOTE CONFIGURATION MANAGER
-============================================================
-
-Admin User : admin
-Server     : ONLINE 🟢
-
-📊 DASHBOARD SUMMARY
-------------------------------------------------------------
-Total Feature Flags   : 6
-Enabled Flags         : 2
-Disabled Flags        : 4
-Config Variables      : 5
-
-FEATURE FLAGS
-------------------------------------------------------------
-[1] ai_recommendations             OFF
-[2] dark_mode                      ON
-[3] mic_check                      OFF
-...
-```
-
-**Client Application**
-```
-========================================
- CLIENT APPLICATION
-========================================
-
-dark_mode                 ENABLED
-new_checkout              ENABLED
-smart_notifications       DISABLED
-
-CONFIG VARIABLES
-----------------------------------------
-app_name                  feature-flag-engine
-welcome_message           Irasshaimase
-support_email             help@company.com
-
-USER ID: 7
-```
 
 ---
 
