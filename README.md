@@ -6,22 +6,22 @@
 
 ## 📋 Table of Contents
 
-- [Overview](#overview)
-- [Features](#features)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Tech Stack](#tech-stack)
-- [Installation](#installation)
-- [Running the System](#running-the-system)
-- [Example Workflow](#example-workflow)
-- [API Reference](#api-reference)
-- [Configuration Format](#configuration-format)
-- [Feature Flags](#feature-flags)
-- [Remote Configuration](#remote-configuration)
-- [Percentage Rollouts](#percentage-rollouts)
-- [User Group Targeting](#user-group-targeting)
-- [Screenshots](#screenshots)
-- [Future Improvements](#future-improvements)
+- [Overview](#-overview)
+- [Features](#-features)
+- [Architecture](#-architecture)
+- [Project Structure](#-project-structure)
+- [Tech Stack](#-tech-stack)
+- [Installation](#-installation)
+- [Running the System](#-running-the-system)
+- [Example Workflow](#-example-workflow)
+- [API Reference](#-api-reference)
+- [Configuration Format](#-configuration-format)
+- [Feature Flags](#-feature-flags)
+- [Remote Configuration](#-remote-configuration)
+- [Percentage Rollouts](#-percentage-rollouts)
+- [User Group Targeting](#-user-group-targeting)
+- [Screenshots](#-screenshots)
+- [Future Improvements](#-future-improvements)
 
 ---
 
@@ -259,9 +259,7 @@ Wait — `new_checkout` has a 10% rollout. `7 % 100 = 7 < 10`, so user 7 **is** 
 
 Select `[A]`, enter `beta_search`. Server creates the flag as `false`.
 
-**Step 5 — Dashboard: Toggle `beta_search` ON, then restrict to `beta` group**
-
-After toggling via `[1-N]`, the group restriction would be added directly in `config.json` (group targeting via the dashboard UI is a planned improvement — see [Suggested Improvements](#-suggested-improvements)).
+**Step 5 — Dashboard: Toggle `beta_search` ON** 
 
 ---
 
