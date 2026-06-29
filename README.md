@@ -2,11 +2,6 @@
 
 > A lightweight, self-hosted feature flag and remote configuration management system built with Python and Flask — enabling dynamic feature control without redeployment.
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Flask-2.x-black?logo=flask)](https://flask.palletsprojects.com/)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
-
 ---
 
 ## 📋 Table of Contents
@@ -186,7 +181,7 @@ feature-flag-engine/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/feature-flag-engine.git
+git clone https://github.com/gaurav-j278/feature-flag-engine.git
 cd feature-flag-engine
 ```
 
