@@ -93,6 +93,8 @@ while True:
     print("[C] ➜ Add Config Variable")
     print("[E] ➜ Edit Config Variable")
     print("[X] ➜ Delete Config Variable")
+    print("[R] ➜ Configure Rollout")
+    print("[G] ➜ Configure User Groups")
     print("[Q] ➜ Quit")
 
     print("=" * 60)
@@ -225,6 +227,60 @@ while True:
             continue
         value = input("Enter Value: ")
         config[name]= value
+        response = requests.post(
+            f"{API_URL}/update",
+            json=config
+        )
+
+        result = response.json()
+
+        if "message" in result:
+            print(f"\n✅ {result['message']}")
+        else:
+            print(f"\n❌ {result['error']}")
+
+        input("\nPress Enter to continue...")
+
+    elif choice == "r":
+        name = input("Enter feature flag: ").strip().lower()
+        if name not in flags:
+            print("Feature flag not found.")
+            input("Press Enter to continue...")
+            continue
+        percent = int(input("Rollout percentage (0-100): "))
+        if percent < 0 or percent > 100:
+            print("Invalid percentage.")
+            input("Press Enter to continue...")
+            continue
+        if "rollouts" not in config:
+            config["rollouts"] = {}
+        config["rollouts"][name] = percent
+
+        response = requests.post(
+            f"{API_URL}/update",
+            json=config
+        )
+
+        result = response.json()
+
+        if "message" in result:
+            print(f"\n✅ {result['message']}")
+        else:
+            print(f"\n❌ {result['error']}")
+
+        input("\nPress Enter to continue...")
+
+    elif choice == "g":
+        name = input("Enter feature flag: ").strip().lower()
+        if name not in flags:
+            print("Feature flag not found.")
+            input("Press Enter to continue...")
+            continue
+        user_group = (input("enter group name: ").strip().lower())
+        if "groups" not in config:
+            config["groups"] = {}
+        config["groups"][name] = user_group
+
         response = requests.post(
             f"{API_URL}/update",
             json=config

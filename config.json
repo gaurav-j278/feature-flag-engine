@@ -2,15 +2,6 @@
     "ai_recommendations": false,
     "app_name": "feature-flag-engine",
     "dark_mode": true,
-    "mic_check": false,
-    "new_checkout": true,
-    "randomise": false,
-    "smart_notifications": false,
-    "welcome_message": "Irasshaimase",
-    "support_email": "help@company.com",
-    "rollouts": {
-        "new_checkout": 10
-    },
     "groups": {
         "dark_mode": [
             "beta",
@@ -18,6 +9,17 @@
         ],
         "smart_notifications": [
             "premium"
-        ]
-    }
+        ],
+        "randomise": "beta"
+    },
+    "mic_check": false,
+    "new_checkout": true,
+    "randomise": false,
+    "rollouts": {
+        "new_checkout": 10,
+        "randomise": 15
+    },
+    "smart_notifications": false,
+    "support_email": "help@company.com",
+    "welcome_message": "Irasshaimase"
 }
